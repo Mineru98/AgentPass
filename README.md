@@ -9,7 +9,7 @@
 로그인 정보 입력, 사업자 전환, 발급 메뉴 찾기, 인증서 암호 입력.<br>
 홈택스 화면 위에 뜨는 작은 버튼이 대신합니다.
 
-**[웹사이트](https://agent-page.usefullabs.co.kr)** · **[설치하기](#설치)** · **[시작 가이드](#시작-가이드)** · **[안전 설계](#안전-설계)**
+**[웹사이트](https://agent-pass.usefullabs.co.kr)** · **[설치하기](#설치)** · **[시작 가이드](#시작-가이드)** · **[안전 설계](#안전-설계)**
 
 <img src="docs/media/demo.webp" width="100%" alt="홈택스 화면에서 AgentPass 버튼으로 전자세금계산서 입력 화면을 여는 모습">
 
@@ -328,6 +328,6 @@ chrome.runtime.sendMessage({ type: 'startAutoLogin', dryRun: true })
 
 **다음 세금계산서는, 버튼부터 누르세요.**
 
-[웹사이트](https://agent-page.usefullabs.co.kr) · [설치하기](#설치) · [개인정보처리방침](PRIVACY.md)
+[웹사이트](https://agent-pass.usefullabs.co.kr) · [설치하기](#설치) · [개인정보처리방침](PRIVACY.md)
 
 </div>
