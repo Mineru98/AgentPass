@@ -1,4 +1,4 @@
-importScripts('hometax.js', 'vault.js', 'cert-fill.js');
+importScripts('hometax.js', 'vault.js', 'cert-fill.js', 'star.js');
 
 // 열려 있는 홈택스 탭의 런처를 새 버전으로 바꾼다
 async function reinjectLauncher() {
@@ -156,6 +156,8 @@ const MESSAGE_ROUTES = {
   openInvoice: { senders: ['hometax'], handle: handleOpenInvoice },
   CERT_AVAILABLE: { senders: ['hometax'], handle: handleCertAvailable },
   CERT_FILL: { senders: ['hometax'], handle: handleCertFill },
+  starOpen: { senders: ['page', 'hometax'], handle: handleStarOpen },
+  starNever: { senders: ['hometax'], handle: handleStarNever },
 };
 
 // 표에 없는 type 이거나 허용되지 않은 발신자면 응답하지 않는다
@@ -402,7 +404,10 @@ async function run({ dryRun, originTabId }) {
           for (let i = 0; i < 40; i++) {
             await sleep(500);
             const [state] = await safeExec(pageFindLoginEntry, [false]);
-            if (state === 'loggedIn') return finish(true, '로그인이 완료되었습니다.');
+            if (state === 'loggedIn') {
+              starAfterLogin(tab.id).catch(() => { });
+              return finish(true, '로그인이 완료되었습니다.');
+            }
             const alerts = await safeExec(() => { const content = document.querySelector('#alertContent'); if (!content || !content.getClientRects().length) return null; if (!/서명되지 않았습니다/.test(content.textContent)) return 'other'; const dialog = content.closest('[role="dialog"]'); const button = dialog && [...dialog.querySelectorAll('button')].find((b) => b.textContent.trim() === '확인' && b.getClientRects().length && !b.disabled); if (!button) return 'noButton'; button.click(); return 'dismissed'; }, [], true);
             if (alerts.includes('other')) return finish(false, '인증 안내를 확인하세요.');
             if (alerts.includes('noButton')) return finish(false, '미서명 안내의 확인 버튼을 찾지 못했습니다.');
@@ -438,6 +443,7 @@ async function handleOpenInvoice(msg, sender) {
   } finally {
     invoiceRunning = false;
   }
+  if (result.ok) starCountUse().catch(() => { });
   report('result', result.text, result.ok);
   return result;
 }

@@ -132,7 +132,7 @@ async function renderConsent() {
   const consent = await consentRead();
   $('consentCard').hidden = !!consent;
   $('settings').hidden = !consent;
-  if (consent) $('consentInfo').textContent = `${toDateValue(consent.agreedAt)}에 정보 저장과 자동 입력에 동의했습니다. 철회하면 이름, 생년월일, 휴대폰 번호, 인증서 암호, 버튼 위치를 모두 지웁니다.`;
+  if (consent) $('consentInfo').textContent = `${toDateValue(consent.agreedAt)}에 정보 저장과 자동 입력에 동의했습니다. 철회하면 이름, 생년월일, 휴대폰 번호, 인증서 암호, 버튼 위치, 사용 횟수를 모두 지웁니다.`;
 }
 
 $('consentAgree').addEventListener('click', async (event) => {

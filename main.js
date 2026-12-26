@@ -22,3 +22,7 @@ startButton.addEventListener('click', async () => {
 document.getElementById('openOptions').addEventListener('click', () => {
   chrome.runtime.openOptionsPage();
 });
+
+document.getElementById('openStar').addEventListener('click', () => {
+  chrome.runtime.sendMessage({ type: 'starOpen' });
+});
