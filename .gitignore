@@ -7,3 +7,9 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 영상 파일
+*.mp4
+
+# 에이전트 작업 상태
+.omc/
