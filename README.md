@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/icon-512.png" width="120" alt="AgentPass 아이콘">
+<img src="docs/media/icon-512.webp" width="120" alt="AgentPass 아이콘">
 
 # AgentPass
 
@@ -88,41 +88,41 @@ Chrome 웹 스토어 출시 전입니다. 지금은 아래 방법으로 설치�
 
 Chrome 도구 모음에서 AgentPass 아이콘을 누르고 `설정`으로 들어갑니다.
 
-<img src="docs/media/shot-main.png" width="720" alt="AgentPass 메인 페이지">
+<img src="docs/media/shot-main.webp" width="720" alt="AgentPass 메인 페이지">
 
 ### 2단계. 안내에 동의하고 본인정보 한 번 저장
 
 처음 열면 어떤 정보를 어디에 쓰는지 안내가 나옵니다. 읽고 `동의하고 설정하기`를 누르면 입력칸이 열립니다.
 
-<img src="docs/media/shot-consent.png" width="720" alt="저장하는 정보와 용도를 안내하고 동의를 받는 설정 페이지">
+<img src="docs/media/shot-consent.webp" width="720" alt="저장하는 정보와 용도를 안내하고 동의를 받는 설정 페이지">
 
 `네이버 간편인증`에 이름, 생년월일 8자리, 휴대폰 번호를 입력합니다. 수정하면 바로 암호화해 저장합니다. 인증서 암호 저장은 선택입니다.
 
-<img src="docs/media/shot-settings.png" width="720" alt="네이버 간편인증 정보를 입력하는 설정 페이지. 화면의 값은 예시입니다">
+<img src="docs/media/shot-settings.webp" width="720" alt="네이버 간편인증 정보를 입력하는 설정 페이지. 화면의 값은 예시입니다">
 
 ### 3단계. 홈택스에서 로그인
 
 홈택스를 열면 화면에 작은 버튼 바가 보입니다. 화살표로 펼치고 `홈택스 로그인`을 누릅니다.
 
-<img src="docs/media/shot-login.png" width="720" alt="홈택스 화면에 표시된 홈택스 로그인 버튼">
+<img src="docs/media/shot-login.webp" width="720" alt="홈택스 화면에 표시된 홈택스 로그인 버튼">
 
 휴대폰 네이버 앱에 온 인증 요청을 승인합니다. 요청 약 9초 뒤 `인증 완료`를 자동으로 누르고, 아직 승인 전이면 10초 간격으로 최대 5번 다시 시도합니다.
 
-<img src="docs/media/shot-naver-wait.png" width="720" alt="네이버 앱 승인을 기다리는 간편인증 화면">
+<img src="docs/media/shot-naver-wait.webp" width="720" alt="네이버 앱 승인을 기다리는 간편인증 화면">
 
 ### 4단계. 전자세금발행 누르기
 
 로그인되면 버튼이 `전자세금발행`으로 바뀝니다. 누르면 입력 화면까지 이동합니다.
 
-<img src="docs/media/shot-invoice-button.png" width="720" alt="로그인 후 표시된 전자세금발행 버튼">
+<img src="docs/media/shot-invoice-button.webp" width="720" alt="로그인 후 표시된 전자세금발행 버튼">
 
-<img src="docs/media/shot-invoice-form.png" width="720" alt="자동으로 열린 전자세금계산서 입력 화면">
+<img src="docs/media/shot-invoice-form.webp" width="720" alt="자동으로 열린 전자세금계산서 입력 화면">
 
 ### 5단계. 내용을 입력하고 직접 발급
 
 거래처, 품목, 금액을 입력하고 `발급하기`를 누릅니다. 인증서 창에서 인증서를 고른 뒤 `공인인증서` 버튼으로 암호를 입력하고, 내용을 확인한 다음 직접 `확인`을 누릅니다.
 
-<img src="docs/media/shot-invoice-items.png" width="720" alt="품목과 금액을 입력한 전자세금계산서 화면">
+<img src="docs/media/shot-invoice-items.webp" width="720" alt="품목과 금액을 입력한 전자세금계산서 화면">
 
 캡처와 영상의 개인정보는 예시 값이거나 가림 처리한 것이며, 실제 발급 없이 촬영했습니다.
 
@@ -226,6 +226,13 @@ Chrome 도구 모음에서 AgentPass 아이콘을 누르고 `설정`으로 들�
 
 </details>
 
+<details>
+<summary><b>GitHub 별 요청은 얼마나 자주 나오나요?</b></summary>
+
+로그인과 전자세금계산서 입력 화면 열기를 합쳐 5번 이상 성공한 뒤, `홈택스 로그인`이 끝났을 때 작은 카드로 표시합니다. 다시 표시하기까지 최소 30일을 두고, 모두 합쳐 3번까지만 표시합니다. 링크를 누르거나 `다시 보지 않기`를 누르면 더 표시하지 않습니다.
+
+</details>
+
 ## 문제 해결
 
 | 증상 | 해결 방법 |
@@ -257,6 +264,7 @@ Manifest V3 확장이며 빌드 과정과 외부 라이브러리가 없습니다
 | `vault.js` | 본인정보와 인증서 암호의 암호화와 보관 (IndexedDB), 동의 기록 |
 | `cert-fill.js` | 인증서 암호 입력칸 탐색과 입력 |
 | `hometax.js` | 홈택스 출처 판정 |
+| `star.js` | GitHub 별 요청 시점과 기록 |
 | `icons/` | 확장 아이콘 |
 | `docs/media/` | 문서용 이미지와 영상 |
 

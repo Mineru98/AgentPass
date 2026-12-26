@@ -29,7 +29,7 @@ const status = document.createElement('span');
 status.className = 'status';
 status.setAttribute('role', 'status');
 let statusTimer;
-const showStatus = (text) => { status.textContent = text || ''; clearTimeout(statusTimer); if (text) statusTimer = setTimeout(() => { status.textContent = ''; }, 3000); };
+const showStatus = (text) => { if (text) hideStar(); status.textContent = text || ''; clearTimeout(statusTimer); if (text) statusTimer = setTimeout(() => { status.textContent = ''; }, 3000); };
 root.append(style, bar, status);
 const cert = document.createElement('button');
 cert.type = 'button';
@@ -84,4 +84,46 @@ invoice.addEventListener('click', async (e) => {
   try { const result = await chrome.runtime.sendMessage({ type: 'openInvoice' }); showStatus(result?.text || '완료'); }
   catch (err) { showStatus('실행 실패: ' + err.message); }
   finally { invoice.disabled = false; }
+});
+
+// GitHub 별 요청 카드. 언제 보여 줄지는 서비스 워커(star.js)가 정한다
+const star = document.createElement('section');
+star.className = 'star';
+star.hidden = true;
+star.setAttribute('aria-label', 'GitHub 별 요청');
+const starTitle = document.createElement('strong');
+starTitle.textContent = 'AgentPass가 도움이 되었나요?';
+const starText = document.createElement('p');
+starText.textContent = 'GitHub에 별을 남겨 주시면 큰 힘이 됩니다.';
+const starButton = (className, text, type) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = text;
+  button.addEventListener('click', (e) => {
+    if (!e.isTrusted) return;
+    hideStar();
+    if (type) chrome.runtime.sendMessage({ type }).catch(() => { });
+  });
+  return button;
+};
+const starRow = document.createElement('div');
+starRow.className = 'star-row';
+starRow.append(starButton('star-link star-never', '다시 보지 않기', 'starNever'), starButton('star-link star-later', '다음에'));
+star.append(starTitle, starText, starButton('start star-open', 'GitHub에서 별 주기', 'starOpen'), starRow);
+style.textContent += ".star{position:fixed;right:20px;bottom:20px;box-sizing:border-box;width:min(280px,calc(100vw - 40px));padding:18px;border:1px solid #e5e8eb;border-radius:18px;background:#fff;color:#191f28;font:14px/1.5 'Toss Product Sans',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 8px 24px rgba(0,23,51,.16)}.star[hidden]{display:none}.star strong{font-size:15px;font-weight:600}.star p{margin:4px 0 14px;font-size:13px;color:#6b7684}.star-open{width:100%;height:40px}.star-row{display:flex;justify-content:space-between;margin-top:8px}.star-link{height:28px;padding:0 4px;background:none;font-size:12px;color:#6b7684}.star-link:hover{color:#191f28}";
+root.append(star);
+let starTimer;
+function hideStar() { clearTimeout(starTimer); star.hidden = true; }
+// 누르지 않으면 20초 뒤 스스로 닫힌다. 마우스나 포커스가 올라가 있으면 기다린다
+const closeStarLater = (ms) => { starTimer = setTimeout(() => { if (star.matches(':hover, :focus-within')) closeStarLater(5000); else hideStar(); }, ms); };
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type !== 'starPrompt') return;
+  // 로그인 완료 안내가 사라진 뒤 표시한다. 그 사이 다른 작업을 시작했으면 표시하지 않는다
+  setTimeout(() => {
+    const shown = !status.textContent && host.isConnected && document.visibilityState === 'visible';
+    if (shown) { star.hidden = false; clearTimeout(starTimer); closeStarLater(20000); }
+    sendResponse({ shown });
+  }, 3500);
+  return true;
 });

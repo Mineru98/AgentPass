@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AgentPass (홈택스 자동 로그인)",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "[비공식] 홈택스 네이버 간편인증 로그인, 전자세금계산서 입력 화면 열기, 인증서 암호 입력을 버튼으로 돕습니다.",
   "permissions": ["scripting", "storage"],
   "host_permissions": ["https://hometax.go.kr/*", "https://*.hometax.go.kr/*"],
