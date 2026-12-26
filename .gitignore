@@ -1,0 +1,9 @@
+# 확장 패키지와 서명 키
+*.zip
+*.crx
+*.pem
+
+# OS 파일
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentPass 설정</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      padding: 48px 16px;
+      background: #f2f4f6;
+      color: #191f28;
+      font: 14px/1.5 'Toss Product Sans', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    main {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    button,
+    input {
+      font: inherit;
+      letter-spacing: inherit;
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    button:focus-visible {
+      outline: 2px solid #3182f6;
+      outline-offset: 2px;
+    }
+    h1 {
+      margin: 0 4px 10px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card {
+      margin-top: 10px;
+      padding: 18px;
+      background: #fff;
+      border-radius: 18px;
+    }
+    .card p {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: #6b7684;
+    }
+    .card p[role="status"] {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1b64da;
+    }
+    .field-label,
+    legend {
+      display: block;
+      margin: 10px 0 5px;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4e5968;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="date"] {
+      display: block;
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #f2f4f6;
+      color: #191f28;
+      font-size: 15px;
+      outline: 0;
+      transition: box-shadow .15s, background .15s;
+    }
+    input::placeholder {
+      color: #6b7684;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus {
+      background: #fff;
+      box-shadow: inset 0 0 0 2px #3182f6;
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .password-wrap input {
+      padding-right: 68px;
+    }
+    .password-wrap .reveal {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: transparent;
+      color: #4e5968;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .password-wrap .reveal:hover {
+      background: #e5e8eb;
+    }
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2f4f6;
+      cursor: pointer;
+    }
+    .choice:has(input:checked) {
+      background: #e8f3ff;
+    }
+    .choice input {
+      flex: none;
+      margin: 3px 0 0;
+      accent-color: #3182f6;
+    }
+    .choice strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .choice small {
+      display: block;
+      font-size: 12px;
+      color: #6b7684;
+    }
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .buttons button {
+      flex: 1;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .buttons button:active {
+      transform: scale(.97);
+    }
+    #vaultSave {
+      background: #3182f6;
+      color: #fff;
+    }
+    #vaultSave:hover {
+      background: #1b64da;
+    }
+    #vaultDelete {
+      background: #ffeeee;
+      color: #d22030;
+    }
+    #vaultDelete:hover {
+      background: #ffd4d6;
+    }
+    .notice {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .notice li {
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2f4f6;
+      font-size: 12px;
+      color: #4e5968;
+    }
+    .notice strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #191f28;
+    }
+    .card a {
+      color: #1b64da;
+    }
+    #consentAgree {
+      background: #3182f6;
+      color: #fff;
+    }
+    #consentAgree:hover {
+      background: #1b64da;
+    }
+    #deleteEverything {
+      background: #ffeeee;
+      color: #d22030;
+    }
+    #deleteEverything:hover {
+      background: #ffd4d6;
+    }
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 4px 10px;
+    }
+    .page-head h1 {
+      margin: 0;
+    }
+    #openMain {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: #fff;
+      color: #4e5968;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #openMain:hover {
+      background: #e5e8eb;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-head">
+      <h1>AgentPass 설정</h1>
+      <button type="button" id="openMain">메인으로</button>
+    </header>
+
+    <section class="card" id="consentCard" hidden>
+      <h2>저장하기 전에 확인해 주세요</h2>
+      <p>AgentPass는 국세청, 홈택스, 네이버와 관련이 없는 비공식 프로그램입니다. 아래 정보를 사용합니다.</p>
+      <ul class="notice">
+        <li><strong>이름, 생년월일, 휴대폰 번호</strong>홈택스 로그인을 실행할 때 네이버 간편인증 화면에 대신 입력합니다.</li>
+        <li><strong>공인인증서 암호 (선택)</strong>공인인증서 버튼을 누를 때 홈택스 인증서 창에 대신 입력합니다.</li>
+        <li><strong>홈택스 화면 상태</strong>로그인 여부, 사업자 전환 여부, 열린 창과 입력칸을 확인해 다음 단계로 이동합니다. 저장하지 않습니다.</li>
+        <li><strong>필수 동의 자동 체크</strong>홈택스 로그인을 실행하면 간편인증 화면의 필수 항목인 개인정보 이용 동의와 제3자정보제공동의를 체크하고 인증을 요청합니다.</li>
+      </ul>
+      <p>저장하는 정보는 암호화해 이 Chrome 프로필에만 보관하고 개발자에게 보내지 않습니다. 이 프로필을 쓸 수 있는 사람은 저장한 정보를 볼 수 있으므로, 여러 사람이 함께 쓰는 PC에는 저장하지 마세요.</p>
+      <p><a href="https://github.com/Mineru98/AgentPass/blob/main/PRIVACY.md" target="_blank" rel="noopener">개인정보처리방침 보기</a></p>
+      <div class="buttons">
+        <button type="button" id="consentAgree">동의하고 설정하기</button>
+      </div>
+      <p id="consentStatus" role="status"></p>
+    </section>
+
+    <div id="settings" hidden>
+    <section class="card">
+      <h2>네이버 간편인증</h2>
+      <label class="field-label" for="naverName">이름</label>
+      <input id="naverName" type="text" autocomplete="off">
+      <label class="field-label" for="naverBirth">생년월일 (8자리)</label>
+      <input id="naverBirth" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYYMMDD">
+      <label class="field-label" for="naverPhone">휴대폰 번호 (010)</label>
+      <input id="naverPhone" type="text" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000">
+      <p id="naverStatus" role="status">수정하면 바로 암호화해 저장합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>공인인증서 암호</h2>
+      <label class="field-label" for="certPassword">인증서 암호</label>
+      <input id="certPassword" type="password" autocomplete="off">
+
+      <fieldset>
+        <legend>사용 방식</legend>
+        <label class="choice">
+          <input type="radio" name="vaultMode" value="always" autocomplete="off" checked>
+          <span>
+            <strong>매번 암호화 암호 입력</strong>
+            <small>사용할 때마다 암호화 암호를 입력합니다. 암호화 암호 없이는 개발자 도구로도 인증서 암호를 복원할 수 없습니다.</small>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="vaultMode" value="session" autocomplete="off">
+          <span>
+            <strong>브라우저를 닫을 때까지 유지</strong>
+            <small>암호화 암호를 한 번 입력하면 브라우저를 닫을 때까지 다시 묻지 않습니다. 그동안에는 개발자 도구로 인증서 암호 평문을 얻을 수 있습니다.</small>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="vaultMode" value="device" autocomplete="off">
+          <span>
+            <strong>암호화 암호 없이 사용</strong>
+            <small>암호화 암호 없이 항상 사용합니다. 이 Chrome 프로필에 접근할 수 있으면 누구나 사용할 수 있고, 개발자 도구로 인증서 암호 평문을 얻을 수 있습니다.</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <div id="vaultPassFields">
+        <label class="field-label" for="vaultPass">암호화 암호 (12자 이상)</label>
+        <input id="vaultPass" type="password" autocomplete="off">
+        <label class="field-label" for="vaultConfirm">암호화 암호 확인</label>
+        <input id="vaultConfirm" type="password" autocomplete="off">
+      </div>
+
+      <label class="field-label" for="vaultExpiry">보관 기한 (최대 1년)</label>
+      <input id="vaultExpiry" type="date" autocomplete="off">
+
+      <div class="buttons">
+        <button type="button" id="vaultDelete" hidden>저장 암호 삭제</button>
+        <button type="button" id="vaultSave">암호화 저장</button>
+      </div>
+      <p id="vaultStatus" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>동의와 저장 정보</h2>
+      <p id="consentInfo"></p>
+      <div class="buttons">
+        <button type="button" id="deleteEverything">동의 철회하고 모두 삭제</button>
+      </div>
+    </section>
+    </div>
+  </main>
+  <script src="vault.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

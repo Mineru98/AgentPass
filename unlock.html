@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>암호화 암호 입력</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f2f4f6;
+      color: #191f28;
+      font: 14px/1.5 'Toss Product Sans', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    label {
+      display: block;
+      margin: 0 2px 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4e5968;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    input,
+    button {
+      height: 44px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: inherit;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 14px;
+      background: #fff;
+      color: #191f28;
+      outline: 0;
+      transition: box-shadow .15s;
+    }
+    input:focus {
+      box-shadow: inset 0 0 0 2px #3182f6;
+    }
+    button {
+      padding: 0 18px;
+      background: #3182f6;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    button:hover {
+      background: #1b64da;
+    }
+    button:focus-visible {
+      outline: 2px solid #3182f6;
+      outline-offset: 2px;
+    }
+    p {
+      margin: 10px 2px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1b64da;
+    }
+  </style>
+</head>
+<body>
+  <form id="unlockForm">
+    <label for="unlockPass">암호화 암호</label>
+    <div class="row">
+      <input id="unlockPass" type="password" autocomplete="off" autofocus>
+      <button type="submit">확인</button>
+    </div>
+    <p id="unlockStatus" role="status"></p>
+  </form>
+  <script src="hometax.js"></script>
+  <script src="vault.js"></script>
+  <script src="cert-fill.js"></script>
+  <script src="unlock.js"></script>
+</body>
+</html>
