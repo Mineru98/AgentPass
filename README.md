@@ -76,7 +76,7 @@ AgentPass는 이 반복 구간을 버튼 3개로 줄입니다. 승인과 발급�
 
 ## 설치
 
-[Chrome 웹 스토어의 AgentPass 페이지](https://chromewebstore.google.com/detail/khlgabfiddoiolldpghancphmapccjka)에서 `Chrome에 추가`와 `확장 프로그램 추가`를 차례로 누르면 설치됩니다. Chrome 116 이상이 필요합니다.
+[Chrome 웹 스토어의 AgentPass 페이지](https://chromewebstore.google.com/detail/khlgabfiddoiolldpghancphmapccjka)에서 `Chrome에 추가`와 `확장 프로그램 추가`를 차례로 누르면 설치됩니다. Chrome 116 이상이 필요합니다. 설치한 뒤에는 이미 열려 있던 홈택스 탭을 새로고침합니다.
 
 ### 다른 방법: GitHub에서 직접 불러오기
 
@@ -84,10 +84,9 @@ AgentPass는 이 반복 구간을 버튼 3개로 줄입니다. 승인과 발급�
 2. Chrome 주소창에 `chrome://extensions`를 입력합니다.
 3. 오른쪽 위 `개발자 모드`를 켭니다.
 4. `압축해제된 확장 프로그램을 로드합니다`를 누르고 `manifest.json`이 들어 있는 폴더를 선택합니다.
+5. 이미 열려 있던 홈택스 탭은 새로고침합니다.
 
 이 방법으로 설치한 폴더를 옮기거나 지우면 확장 프로그램이 동작하지 않습니다.
-
-어느 방법이든 설치한 뒤에는 이미 열려 있던 홈택스 탭을 새로고침합니다.
 
 ## 시작 가이드
 
